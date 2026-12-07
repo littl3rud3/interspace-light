@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Time until the next desktop responds</title>
+  <desc id="desc">On a 120 Hz display the standard macOS slide takes about one second before the desktop you land on takes clicks and keys. With Interspace Light's Instant transition the Dock finishes the switch in about one frame.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0B1030"/>
+      <stop offset="1" stop-color="#05071A"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A2150"/>
+      <stop offset="1" stop-color="#10153A"/>
+    </linearGradient>
+    <linearGradient id="seam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6E8BFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#E6EDFF"/>
+      <stop offset="1" stop-color="#6E8BFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-400%" y="-20%" width="900%" height="140%">
+      <feGaussianBlur stdDeviation="6"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="330" rx="28" fill="url(#bg)"/>
+  <text x="64" y="72" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif" font-size="30" font-weight="700" fill="#EEF1FF">Time until the next desktop takes your clicks</text>
+  <text x="64" y="106" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B93BF">120 Hz ProMotion display · approximate</text>
+
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif">
+    <text x="64" y="168" font-size="22" font-weight="600" fill="#C9D2FF">macOS slide</text>
+    <rect x="340" y="146" width="796" height="32" rx="8" fill="#2A3366"/>
+    <text x="1120" y="169" text-anchor="end" font-size="20" font-weight="600" fill="#EEF1FF">about 1 s</text>
+
+    <text x="64" y="240" font-size="22" font-weight="600" fill="#EEF1FF">Interspace Light</text>
+    <rect x="340" y="218" width="8" height="32" rx="3" fill="#8EA6FF"/>
+    
+    <rect x="339" y="206" width="10" height="56" fill="#5B7CFF" opacity="0.8" filter="url(#glow)"/>
+    <rect x="342.5" y="206" width="3" height="56" rx="1.5" fill="url(#seam)"/>
+    <text x="370" y="241" font-size="20" font-weight="600" fill="#C9D2FF">about one frame</text>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" fill="#8B93BF">
+    <path d="M 340 280 H 1136" stroke="#2A3366" stroke-width="1.5"/>
+    <text x="340" y="306">0</text>
+    <text x="738" y="306" text-anchor="middle">500 ms</text>
+    <text x="1136" y="306" text-anchor="end">1 s</text>
+  </g>
+</svg>
