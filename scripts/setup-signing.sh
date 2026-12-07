@@ -1,8 +1,8 @@
 #!/bin/bash
 # Creates a local self-signed code signing identity for Interspace, one time.
 #
-# macOS ties the Accessibility and Screen Recording grants to the signature of the app.
-# With a stable identity the grants stay valid after a rebuild.
+# macOS ties the Accessibility grant to the signature of the app.
+# With a stable identity the grant stays valid after a rebuild.
 #
 # The identity lives in its own keychain, so the login keychain is not changed
 # and codesign never shows a password prompt.

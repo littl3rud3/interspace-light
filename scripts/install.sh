@@ -6,7 +6,7 @@
 # Run it again to update. It needs the Xcode Command Line Tools, and nothing else.
 #
 # Why it builds here and does not download an app: an app that is built on the Mac it runs on is not
-# stopped by Gatekeeper, and you can read every line that goes into it before you give it permissions.
+# stopped by Gatekeeper, and you can read every line that goes into it before you give it permission.
 set -euo pipefail
 
 REPO="${INTERSPACE_REPO:-https://github.com/cnrad/interspace.git}"
@@ -43,8 +43,8 @@ fi
 cd "$SOURCE"
 
 say "Making a signing identity for this Mac (one time)"
-# macOS ties the two permissions to the signature of the app. With an identity that stays the same,
-# you allow them one time, and not again after each update.
+# macOS ties Accessibility access to the signature of the app. With an identity that stays the same,
+# you allow it one time, and not again after each update.
 ./scripts/setup-signing.sh
 
 say "Building (about a minute the first time)"
@@ -71,15 +71,13 @@ open "$TARGET"
 
 say "Interspace is installed and open."
 cat <<EOF
-It is in the menu bar. Two things are left, and only you can do them:
+It is in the menu bar. One thing is left, and only you can do it:
 
   1. Allow it in System Settings > Privacy & Security > Accessibility
-  2. Allow it in System Settings > Privacy & Security > Screen & System Audio Recording
 
-macOS has asked for both just now. After you have allowed both, choose "Relaunch Interspace"
-in its menu bar menu. Then swipe between your desktops with three fingers.
+macOS has asked for it just now. Then swipe between your desktops with three fingers.
 
-Until both are allowed, Interspace does nothing and the normal macOS swipe works as before.
+Until Accessibility is allowed, Interspace does nothing and the normal macOS swipe works as before.
 
 To update:    run this command again
 To uninstall: $SOURCE/scripts/uninstall.sh

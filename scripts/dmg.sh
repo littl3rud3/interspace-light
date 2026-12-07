@@ -2,8 +2,7 @@
 # Makes build/Interspace.dmg, the download of a release: the app for Apple silicon and Intel, and a
 # shortcut to the Applications folder to drag it to.
 #
-# The file name has no version in it, so this link always gets the newest release:
-#   https://github.com/cnrad/interspace/releases/latest/download/Interspace.dmg
+# The file name has no version in it, so a release link to it always gets the newest release.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -14,8 +13,8 @@ SECRET_FILE="$HOME/.config/interspace/signing-keychain-password"
 APP="build/Interspace.app"
 DMG="build/Interspace.dmg"
 
-# macOS ties the two permissions to the signature of the app. Each release must have the signature
-# of the same identity, or everyone must allow the permissions again after each update.
+# macOS ties Accessibility access to the signature of the app. Each release must have the signature
+# of the same identity, or everyone must allow it again after each update.
 if [ ! -f "$KEYCHAIN" ] || [ ! -f "$SECRET_FILE" ]; then
     echo "No signing identity. Run scripts/setup-signing.sh, and keep a copy of these two files:" >&2
     echo "  $KEYCHAIN" >&2
@@ -32,13 +31,6 @@ case "$ARCHS" in
     *) echo "The app is not universal. It has: $ARCHS" >&2; exit 1 ;;
 esac
 codesign --verify --strict "$APP"
-# The app only installs an update that has the signature it knows. See Updater.swift.
-RELEASE_HASH="$(grep -o 'certificate leaf = H"[0-9a-f]*"' Sources/Interspace/Updater.swift | grep -o '[0-9a-f]\{40\}')"
-if ! codesign --verify -R "=identifier \"com.cnrad.interspace\" and certificate leaf = H\"$RELEASE_HASH\"" "$APP" 2>/dev/null; then
-    echo "The signature of the app is not the one in Updater.swift ($RELEASE_HASH)." >&2
-    echo "No app that is installed could update to this release." >&2
-    exit 1
-fi
 
 VOLUME="Interspace"
 if [ -e "/Volumes/$VOLUME" ]; then

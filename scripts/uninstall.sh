@@ -1,6 +1,6 @@
 #!/bin/bash
-# Removes Interspace and everything the install made: the app, its login item, its two permissions,
-# its settings, its signing identity, and the copy of the source.
+# Removes Interspace and everything the install made: the app, its login item, its Accessibility
+# permission, its settings, its signing identity, and the copy of the source.
 set -uo pipefail
 
 APP_NAME="Interspace"
@@ -20,7 +20,6 @@ sleep 1
 
 # macOS can only do this while it still knows the app, so before the app is deleted.
 tccutil reset Accessibility "$BUNDLE_ID" >/dev/null 2>&1 || true
-tccutil reset ScreenCapture "$BUNDLE_ID" >/dev/null 2>&1 || true
 
 rm -rf "/Applications/$APP_NAME.app" "$HOME/Applications/$APP_NAME.app"
 defaults delete "$BUNDLE_ID" >/dev/null 2>&1 || true

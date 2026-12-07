@@ -21,15 +21,27 @@ cp "$(swift build "${BUILD_ARGS[@]}" --show-bin-path)/Interspace" "$APP/Contents
 cp Info.plist "$APP/Contents/Info.plist"
 cp Resources/AppIcon.icns "$APP/Contents/Resources/AppIcon.icns"
 
-# macOS ties the Accessibility and Screen Recording grants to the signature.
-# With the local identity from scripts/setup-signing.sh the grants stay valid after a rebuild.
+# macOS ties the Accessibility grant to the signature.
+# With the local identity from scripts/setup-signing.sh the grant stays valid after a rebuild.
 IDENTITY="interspace local signing"
 KEYCHAIN="$HOME/Library/Keychains/interspace-signing.keychain-db"
 SECRET_FILE="$HOME/.config/interspace/signing-keychain-password"
 
 if [ -f "$KEYCHAIN" ] && [ -f "$SECRET_FILE" ]; then
     security unlock-keychain -p "$(cat "$SECRET_FILE")" "$KEYCHAIN"
+    # codesign finds the identity only in a keychain of the search list, so the signing keychain is on
+    # the list while it signs, and the list is put back as it was afterwards, also on failure.
+    SEARCH_LIST=()
+    while IFS= read -r line; do
+        line="${line#"${line%%[![:space:]]*}"}"
+        line="${line#\"}"
+        SEARCH_LIST+=("${line%\"}")
+    done < <(security list-keychains -d user)
+    trap 'security list-keychains -d user -s "${SEARCH_LIST[@]}"' EXIT
+    security list-keychains -d user -s "${SEARCH_LIST[@]}" "$KEYCHAIN"
     codesign --force --sign "$IDENTITY" --keychain "$KEYCHAIN" --identifier com.cnrad.interspace "$APP"
+    security list-keychains -d user -s "${SEARCH_LIST[@]}"
+    trap - EXIT
 else
     echo "No local signing identity (run scripts/setup-signing.sh). Using an ad-hoc signature:"
     echo "each new build must be allowed again in System Settings."
